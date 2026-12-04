@@ -1,0 +1,7 @@
+[
+  {"nombre": "Electrónica", "descripcion": "Dispositivos electrónicos y accesorios"},
+  {"nombre": "Alimentos", "descripcion": "Productos de consumo alimenticio"},
+  {"nombre": "Oficina", "descripcion": "Artículos y útiles de oficina"},
+  {"nombre": "Limpieza", "descripcion": "Productos para limpieza del hogar y empresa"},
+  {"nombre": "Ferretería", "descripcion": "Herramientas y materiales de construcción"}
+]

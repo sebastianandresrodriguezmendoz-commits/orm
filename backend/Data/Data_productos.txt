@@ -1,0 +1,17 @@
+[
+  {"nombre": "Laptop Lenovo", "descripcion": "Portátil de alto rendimiento", "precio": 2500000.00, "stock_min": 2, "categoria_id": 1, "disponible": true},
+  {"nombre": "Mouse Inalámbrico", "descripcion": "Mouse óptico USB", "precio": 50000.00, "stock_min": 5, "categoria_id": 1, "disponible": true},
+  {"nombre": "Teclado Mecánico", "descripcion": "Teclado RGB switch azul", "precio": 180000.00, "stock_min": 3, "categoria_id": 1, "disponible": true},
+  {"nombre": "Arroz 1kg", "descripcion": "Arroz blanco diana", "precio": 4500.00, "stock_min": 10, "categoria_id": 2, "disponible": true},
+  {"nombre": "Aceite 1L", "descripcion": "Aceite vegetal", "precio": 12000.00, "stock_min": 8, "categoria_id": 2, "disponible": true},
+  {"nombre": "Leche Entera", "descripcion": "Bolsa de leche 900ml", "precio": 3500.00, "stock_min": 10, "categoria_id": 2, "disponible": true},
+  {"nombre": "Cuaderno Profesional", "descripcion": "Cuaderno 100 hojas cuadros", "precio": 8000.00, "stock_min": 15, "categoria_id": 3, "disponible": true},
+  {"nombre": "Bolígrafo Azul", "descripcion": "Caja de esferos", "precio": 1500.00, "stock_min": 20, "categoria_id": 3, "disponible": true},
+  {"nombre": "Resma Carta", "descripcion": "Papel reprograf 75g", "precio": 28000.00, "stock_min": 10, "categoria_id": 3, "disponible": true},
+  {"nombre": "Cloro 1L", "descripcion": "Desinfectante de superficies", "precio": 4000.00, "stock_min": 8, "categoria_id": 4, "disponible": true},
+  {"nombre": "Detergente 500g", "descripcion": "Jabón en polvo", "precio": 7500.00, "stock_min": 5, "categoria_id": 4, "disponible": true},
+  {"nombre": "Esponja Multiuso", "descripcion": "Esponja de fibra verde", "precio": 2000.00, "stock_min": 15, "categoria_id": 4, "disponible": true},
+  {"nombre": "Martillo de Uña", "descripcion": "Martillo carpintero acero", "precio": 25000.00, "stock_min": 4, "categoria_id": 5, "disponible": true},
+  {"nombre": "Destornillador Estrella", "descripcion": "Destornillador mango ergonómico", "precio": 12000.00, "stock_min": 6, "categoria_id": 5, "disponible": true},
+  {"nombre": "Cinta Métrica 5m", "descripcion": "Flexómetro profesional", "precio": 16000.00, "stock_min": 5, "categoria_id": 5, "disponible": true}
+]

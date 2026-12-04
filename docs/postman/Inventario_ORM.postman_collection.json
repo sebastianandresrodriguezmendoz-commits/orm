@@ -1,0 +1,360 @@
+{
+  "info": {
+    "name": "Inventario ORM - CRUD",
+    "description": "Colección de pruebas para la API Flask con SQLAlchemy y CRUD",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:5000"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Categorías",
+      "item": [
+        {
+          "name": "POST /categorias",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Código 201\", () => pm.response.to.have.status(201));",
+                  "var data = pm.response.json();",
+                  "pm.collectionVariables.set(\"categoria_id\", data.id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Papelería\",\n  \"descripcion\": \"Útiles escolares y papelería general\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/categorias", "host": ["{{base_url}}"], "path": ["categorias"] }
+          }
+        },
+        {
+          "name": "GET /categorias",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": ["pm.test(\"Código 200\", () => pm.response.to.have.status(200));"],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/categorias", "host": ["{{base_url}}"], "path": ["categorias"] }
+          }
+        },
+        {
+          "name": "GET /categorias/:id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": ["pm.test(\"Código 200\", () => pm.response.to.have.status(200));"],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/categorias/{{categoria_id}}", "host": ["{{base_url}}"], "path": ["categorias", "{{categoria_id}}"] }
+          }
+        },
+        {
+          "name": "PUT /categorias/:id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": ["pm.test(\"Código 200\", () => pm.response.to.have.status(200));"],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"descripcion\": \"Papelería y útiles\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/categorias/{{categoria_id}}", "host": ["{{base_url}}"], "path": ["categorias", "{{categoria_id}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Productos",
+      "item": [
+        {
+          "name": "POST /products",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Código 201\", () => pm.response.to.have.status(201));",
+                  "var data = pm.response.json();",
+                  "pm.collectionVariables.set(\"producto_id\", data.id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Cuaderno argollado\",\n  \"descripcion\": \"100 hojas\",\n  \"precio\": 9500,\n  \"stock_min\": 5,\n  \"categoria_id\": {{categoria_id}},\n  \"disponible\": true\n}"
+            },
+            "url": { "raw": "{{base_url}}/products", "host": ["{{base_url}}"], "path": ["products"] }
+          }
+        },
+        {
+          "name": "GET /products",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": ["pm.test(\"Código 200\", () => pm.response.to.have.status(200));"],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/products", "host": ["{{base_url}}"], "path": ["products"] }
+          }
+        },
+        {
+          "name": "GET /products/:id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": ["pm.test(\"Código 200\", () => pm.response.to.have.status(200));"],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/products/{{producto_id}}", "host": ["{{base_url}}"], "path": ["products", "{{producto_id}}"] }
+          }
+        },
+        {
+          "name": "PUT /products/:id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Código 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Precio actualizado\", () => pm.expect(pm.response.json().precio).to.eql(10500));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"precio\": 10500,\n  \"stock_min\": 8\n}"
+            },
+            "url": { "raw": "{{base_url}}/products/{{producto_id}}", "host": ["{{base_url}}"], "path": ["products", "{{producto_id}}"] }
+          }
+        },
+        {
+          "name": "POST /products con precio -5 (Validación)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": ["pm.test(\"Código 422\", () => pm.response.to.have.status(422));"],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Producto Invalido\",\n  \"precio\": -5,\n  \"stock_min\": 1,\n  \"categoria_id\": {{categoria_id}}\n}"
+            },
+            "url": { "raw": "{{base_url}}/products", "host": ["{{base_url}}"], "path": ["products"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Entradas",
+      "item": [
+        {
+          "name": "POST /entradas",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Código 201\", () => pm.response.to.have.status(201));",
+                  "var data = pm.response.json();",
+                  "pm.collectionVariables.set(\"entrada_id\", data.id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"entra_producto_id\": {{producto_id}},\n  \"entra_cantidad\": 20,\n  \"entra_factura\": \"FAC-999\",\n  \"entra_stand\": \"P1\",\n  \"entra_ubicacion\": \"Bodega Central\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/entradas", "host": ["{{base_url}}"], "path": ["entradas"] }
+          }
+        },
+        {
+          "name": "GET /entradas",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": ["pm.test(\"Código 200\", () => pm.response.to.have.status(200));"],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/entradas", "host": ["{{base_url}}"], "path": ["entradas"] }
+          }
+        },
+        {
+          "name": "GET /entradas/:id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": ["pm.test(\"Código 200\", () => pm.response.to.have.status(200));"],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/entradas/{{entrada_id}}", "host": ["{{base_url}}"], "path": ["entradas", "{{entrada_id}}"] }
+          }
+        },
+        {
+          "name": "PUT /entradas/:id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Código 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Cantidad actualizada\", () => pm.expect(pm.response.json().cantidad).to.eql(25));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"entra_cantidad\": 25,\n  \"entra_stand\": \"P2\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/entradas/{{entrada_id}}", "host": ["{{base_url}}"], "path": ["entradas", "{{entrada_id}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Eliminaciones",
+      "item": [
+        {
+          "name": "DELETE /entradas/:id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": ["pm.test(\"Código 200\", () => pm.response.to.have.status(200));"],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{base_url}}/entradas/{{entrada_id}}", "host": ["{{base_url}}"], "path": ["entradas", "{{entrada_id}}"] }
+          }
+        },
+        {
+          "name": "DELETE /products/:id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": ["pm.test(\"Código 200\", () => pm.response.to.have.status(200));"],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{base_url}}/products/{{producto_id}}", "host": ["{{base_url}}"], "path": ["products", "{{producto_id}}"] }
+          }
+        },
+        {
+          "name": "DELETE /categorias/:id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": ["pm.test(\"Código 200\", () => pm.response.to.have.status(200));"],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{base_url}}/categorias/{{categoria_id}}", "host": ["{{base_url}}"], "path": ["categorias", "{{categoria_id}}"] }
+          }
+        },
+        {
+          "name": "GET /categorias/:id (Validar borrado)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": ["pm.test(\"Código 404\", () => pm.response.to.have.status(404));"],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/categorias/{{categoria_id}}", "host": ["{{base_url}}"], "path": ["categorias", "{{categoria_id}}"] }
+          }
+        }
+      ]
+    }
+  ]
+}

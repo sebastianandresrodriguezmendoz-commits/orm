@@ -1,0 +1,17 @@
+[
+  {"entra_producto_id": 1, "entra_cantidad": 10, "entra_factura": "FAC-001", "entra_stand": "A1", "entra_ubicacion": "Bodega Principal"},
+  {"entra_producto_id": 2, "entra_cantidad": 25, "entra_factura": "FAC-002", "entra_stand": "A2", "entra_ubicacion": "Bodega Principal"},
+  {"entra_producto_id": 3, "entra_cantidad": 15, "entra_factura": "FAC-003", "entra_stand": "A3", "entra_ubicacion": "Bodega Principal"},
+  {"entra_producto_id": 4, "entra_cantidad": 50, "entra_factura": "FAC-004", "entra_stand": "B1", "entra_ubicacion": "Bodega Alimentos"},
+  {"entra_producto_id": 5, "entra_cantidad": 30, "entra_factura": "FAC-005", "entra_stand": "B2", "entra_ubicacion": "Bodega Alimentos"},
+  {"entra_producto_id": 6, "entra_cantidad": 40, "entra_factura": "FAC-006", "entra_stand": "B3", "entra_ubicacion": "Bodega Alimentos"},
+  {"entra_producto_id": 7, "entra_cantidad": 60, "entra_factura": "FAC-007", "entra_stand": "C1", "entra_ubicacion": "Bodega Oficina"},
+  {"entra_producto_id": 8, "entra_cantidad": 100, "entra_factura": "FAC-008", "entra_stand": "C2", "entra_ubicacion": "Bodega Oficina"},
+  {"entra_producto_id": 9, "entra_cantidad": 45, "entra_factura": "FAC-009", "entra_stand": "C3", "entra_ubicacion": "Bodega Oficina"},
+  {"entra_producto_id": 10, "entra_cantidad": 35, "entra_factura": "FAC-010", "entra_stand": "D1", "entra_ubicacion": "Bodega Limpieza"},
+  {"entra_producto_id": 11, "entra_cantidad": 28, "entra_factura": "FAC-011", "entra_stand": "D2", "entra_ubicacion": "Bodega Limpieza"},
+  {"entra_producto_id": 12, "entra_cantidad": 70, "entra_factura": "FAC-012", "entra_stand": "D3", "entra_ubicacion": "Bodega Limpieza"},
+  {"entra_producto_id": 13, "entra_cantidad": 20, "entra_factura": "FAC-013", "entra_stand": "E1", "entra_ubicacion": "Bodega Ferretería"},
+  {"entra_producto_id": 14, "entra_cantidad": 30, "entra_factura": "FAC-014", "entra_stand": "E2", "entra_ubicacion": "Bodega Ferretería"},
+  {"entra_producto_id": 15, "entra_cantidad": 25, "entra_factura": "FAC-015", "entra_stand": "E3", "entra_ubicacion": "Bodega Ferretería"}
+]
