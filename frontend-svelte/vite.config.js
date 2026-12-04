@@ -4,7 +4,7 @@ import { defineConfig } from 'vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [svelte()],
-  base: '/orm/',
+  base: '/',
   server: {
     port: 5174
   }
