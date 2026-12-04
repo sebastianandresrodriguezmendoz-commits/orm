@@ -12,3 +12,8 @@ class Config:
         f"mysql+pymysql://{USER}:{PASSWORD}@{HOST}:{PORT}/{DATABASE}"
     )
     SQLALCHEMY_TRACK_MODIFICATIONS = False
+    SQLALCHEMY_ENGINE_OPTIONS = (
+        {"connect_args": {"ssl": {"check_hostname": False}}}
+        if HOST != "localhost"
+        else {}
+    )
